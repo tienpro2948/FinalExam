@@ -1,27 +1,27 @@
 {
-  "expo": {
-    "name": "Mặt bằng",
-    "slug": "mat-bang",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "userInterfaceStyle": "light",
-    "platforms": [
-      "android"
-    ],
-    "android": {
-      "package": "com.student.matbang",
-      "versionCode": 1
-    },
-    "plugins": [
-      "expo-notifications",
-      "expo-font",
-      "expo-secure-store"
-    ],
-    "extra": {
-      "eas": {
-        "projectId": "1d7f4799-eb4e-4af0-9708-f0950ee4a587"
-      }
-    },
-    "owner": "tienprosieucap"
-  }
+    "expo":  {
+                 "name":  "Thửa Đất",
+                 "slug":  "mat-bang",
+                 "version":  "1.0.2",
+                 "orientation":  "portrait",
+                 "userInterfaceStyle":  "light",
+                 "platforms":  [
+                                   "android"
+                               ],
+                 "android":  {
+                                 "package":  "com.student.matbang",
+                                 "versionCode":  3
+                             },
+                 "plugins":  [
+                                 "expo-notifications",
+                                 "expo-font",
+                                 "expo-secure-store"
+                             ],
+                 "extra":  {
+                               "eas":  {
+                                           "projectId":  "1d7f4799-eb4e-4af0-9708-f0950ee4a587"
+                                       }
+                           },
+                 "owner":  "tienprosieucap"
+             }
 }
