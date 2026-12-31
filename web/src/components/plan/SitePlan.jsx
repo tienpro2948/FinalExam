@@ -595,7 +595,7 @@ export default function SitePlan({
   title = 'Mặt bằng dự án',
 }) {
   const night = variant === 'dusk';
-  const t = useGrowth(animated);
+  const t = 1;
   const [angle, setAngle] = useState(0);
   const drag = useRef({ active: false, x: 0, a: 0 });
   const R = useMemo(() => rotator(angle), [angle]);

@@ -1,17 +1,21 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import Icon from '../common/Icon';
 import { useAuth } from '../../context/AuthContext';
-import { ROLE_LABELS } from '../../utils/constants';
+import { APP_NAME, NAV_ITEMS, ROLE_LABELS } from '../../utils/constants';
 import { getTheme, toggleTheme } from '../../utils/theme';
 
-const today = () =>
-  new Date().toLocaleDateString('vi-VN', {
-    weekday: 'long',
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  });
+const ICON_BY_PATH = {
+  '/': 'home',
+  '/properties': 'building',
+  '/customers': 'user',
+  '/viewings': 'calendar',
+  '/pipeline': 'funnel',
+  '/feedback': 'message',
+  '/reports': 'chart',
+  '/users': 'team',
+  '/android': 'download',
+};
 
 const initials = (name = '') => {
   const parts = name.trim().split(/\s+/);
@@ -23,8 +27,7 @@ export default function Topbar() {
   const navigate = useNavigate();
   const [theme, setTheme] = useState(getTheme);
   const isDark = theme === 'dark';
-
-  const handleTheme = () => setTheme(toggleTheme());
+  const items = NAV_ITEMS.filter((item) => item.roles.includes(user.role));
 
   const handleLogout = () => {
     logout();
@@ -32,29 +35,42 @@ export default function Topbar() {
   };
 
   return (
-    <header className="topbar">
-      <div className="topbar-date">{today()}</div>
-      <div className="topbar-right">
-        <button
-          type="button"
-          className="theme-btn"
-          onClick={handleTheme}
-          aria-label={isDark ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}
-          title={isDark ? 'Chế độ sáng' : 'Chế độ tối'}
-        >
-          <Icon key={theme} name={isDark ? 'sun' : 'moon'} size={18} />
-        </button>
-        <div className="user-chip">
-          <span className="avatar">{initials(user.name)}</span>
-          <span className="user-meta">
-            <strong>{user.name}</strong>
-            <span>{ROLE_LABELS[user.role]}</span>
-          </span>
+    <header className="site-header">
+      <div className="site-bar">
+        <div className="brand-lockup">
+          <span className="brand-mark" aria-hidden="true">T</span>
+          <span className="brand-name">{APP_NAME}</span>
         </div>
-        <button type="button" className="btn btn-ghost" onClick={handleLogout}>
-          Đăng xuất
-        </button>
+        <div className="bar-right">
+          <button
+            type="button"
+            className="theme-btn"
+            onClick={() => setTheme(toggleTheme())}
+            aria-label={isDark ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}
+            title={isDark ? 'Chế độ sáng' : 'Chế độ tối'}
+          >
+            <Icon name={isDark ? 'sun' : 'moon'} size={18} />
+          </button>
+          <div className="user-chip">
+            <span className="avatar">{initials(user.name)}</span>
+            <span className="user-meta">
+              <strong>{user.name}</strong>
+              <span>{ROLE_LABELS[user.role]}</span>
+            </span>
+          </div>
+          <button type="button" className="btn btn-ghost small-btn" onClick={handleLogout}>
+            Đăng xuất
+          </button>
+        </div>
       </div>
+      <nav className="site-tabs" aria-label="Menu chính">
+        {items.map((item) => (
+          <NavLink key={item.to} to={item.to} end={item.to === '/'} className="site-tab">
+            <Icon name={ICON_BY_PATH[item.to]} size={17} />
+            <span>{item.label}</span>
+          </NavLink>
+        ))}
+      </nav>
     </header>
   );
 }

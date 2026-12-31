@@ -1,4 +1,4 @@
-export const APP_NAME = 'Mặt bằng';
+export const APP_NAME = 'Thửa Đất';
 
 export const ROLES = { MANAGER: 'manager', AGENT: 'agent' };
 
