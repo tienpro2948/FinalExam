@@ -25,7 +25,7 @@ Website (React) và Android (Expo) gọi chung một REST API (Node.js, Express,
 | Website | https://finalexam-h7ke.netlify.app |
 | API (kiểm tra sức khỏe) | https://finalexam-08hm.onrender.com/api/health |
 | Trang tải APK | https://finalexam-h7ke.netlify.app/tai-app |
-| File APK | https://github.com/tienpro2948/FinalExam/releases/tag/v1.0.0 |
+| File APK | https://github.com/tienpro2948/FinalExam/releases/tag/v1.0.2 |
 | Video demo | Không có |
 
 Backend chạy gói miễn phí của Render nên sẽ ngủ khi không dùng. Lần truy cập đầu có thể mất khoảng 50 giây.
