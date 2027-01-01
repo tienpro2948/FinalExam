@@ -1,93 +1,66 @@
-/* Bảng niêm yết: nền trắng, chữ mực đen, vàng làm tín hiệu */
 :root,
-[data-theme='light'] {
-  color-scheme: light;
-  --bg: #f7f7f5;
-  --bg-2: #efefec;
-  --panel: #ffffff;
-  --field: #ffffff;
-  --border: #e2e2de;
-  --border-strong: #bdbdb6;
-  --text: #141414;
-  --text-soft: #66665f;
-
-  --ink-btn: #141414;
-  --on-ink: #ffffff;
-  --signal: #f2b705;
-  --signal-soft: #fff4c2;
-  --signal-ink: #141414;
-
-  --accent: var(--signal);
-  --accent-hover: #d99f00;
-  --accent-soft: #fff4c2;
-  --accent-text: #141414;
-  --on-accent: #141414;
-
-  --danger: #b3412e;
-  --danger-soft: #f8e4da;
-
-  --st-available: #1f7a4d;
-  --st-available-bg: #e4f2ea;
-  --st-reserved: #8a5f00;
-  --st-reserved-bg: #fbf0cc;
-  --st-deposit: #c4592c;
-  --st-deposit-bg: #f8e4da;
-  --st-sold: #5f5f58;
-  --st-sold-bg: #ececea;
-
-  --sheet: #ffffff;
-  --sheet-line: rgba(20, 20, 20, 0.05);
-  --ground: #ededea;
-  --ground-line: #c9c9c2;
-  --road: #b9b9b0;
-  --plan-shadow: rgba(20, 20, 20, 0.16);
-  --tag-bg: #ffffff;
-  --tag-text: #141414;
-}
-
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0c0c0b;
-  --bg-2: #161615;
-  --panel: #151514;
-  --field: #1c1c1a;
-  --border: #2a2a27;
-  --border-strong: #41413c;
-  --text: #f2f2ee;
-  --text-soft: #9c9c94;
+  --bg: #090C10;
+  --bg-2: #0B0F15;
+  --panel: #0E131B;
+  --field: #0B0F15;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #F3F4F6;
+  --text-soft: #8B949E;
 
-  --ink-btn: #f2f2ee;
-  --on-ink: #0c0c0b;
-  --signal: #f2b705;
-  --signal-soft: rgba(242, 183, 5, 0.16);
-  --signal-ink: #141414;
+  --accent: #D4AF37;
+  --accent-hover: #E6C35A;
+  --accent-soft: rgba(212, 175, 55, 0.08);
+  --accent-text: #D4AF37;
+  --on-accent: #0B0F15;
+  --ice: #60A5FA;
+  --ice-soft: rgba(96, 165, 250, 0.1);
 
-  --accent: var(--signal);
-  --accent-hover: #ffc83a;
-  --accent-soft: rgba(242, 183, 5, 0.16);
-  --accent-text: #f2f2ee;
-  --on-accent: #141414;
+  --danger: #E5604F;
+  --danger-soft: rgba(229, 96, 79, 0.1);
 
-  --danger: #ef7a66;
-  --danger-soft: rgba(239, 122, 102, 0.14);
+  --st-available: #10B981;
+  --st-available-bg: rgba(16, 185, 129, 0.12);
+  --st-reserved: #D4AF37;
+  --st-reserved-bg: rgba(212, 175, 55, 0.12);
+  --st-deposit: #F08A5D;
+  --st-deposit-bg: rgba(240, 138, 93, 0.12);
+  --st-sold: #8B949E;
+  --st-sold-bg: rgba(139, 148, 158, 0.12);
+}
 
-  --st-available: #6fd29e;
-  --st-available-bg: rgba(111, 210, 158, 0.14);
-  --st-reserved: #f2c14e;
-  --st-reserved-bg: rgba(242, 193, 78, 0.14);
-  --st-deposit: #f09a74;
-  --st-deposit-bg: rgba(240, 154, 116, 0.14);
-  --st-sold: #b5b5ad;
-  --st-sold-bg: rgba(181, 181, 173, 0.14);
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #F4F5F7;
+  --bg-2: #FFFFFF;
+  --panel: #FFFFFF;
+  --field: #FFFFFF;
+  --border: rgba(15, 20, 30, 0.1);
+  --border-strong: rgba(15, 20, 30, 0.18);
+  --text: #111318;
+  --text-soft: #5B6472;
 
-  --sheet: #151514;
-  --sheet-line: rgba(255, 255, 255, 0.05);
-  --ground: #1f1f1c;
-  --ground-line: #3a3a36;
-  --road: #55554f;
-  --plan-shadow: rgba(0, 0, 0, 0.5);
-  --tag-bg: #0c0c0b;
-  --tag-text: #f2f2ee;
+  --accent: #9A7A16;
+  --accent-hover: #7F6410;
+  --accent-soft: rgba(154, 122, 22, 0.1);
+  --accent-text: #7A6010;
+  --on-accent: #FFFFFF;
+  --ice: #2563EB;
+  --ice-soft: rgba(37, 99, 235, 0.08);
+
+  --danger: #B91C1C;
+  --danger-soft: rgba(185, 28, 28, 0.08);
+
+  --st-available: #047857;
+  --st-available-bg: rgba(4, 120, 87, 0.1);
+  --st-reserved: #9A7A16;
+  --st-reserved-bg: rgba(154, 122, 22, 0.12);
+  --st-deposit: #B45309;
+  --st-deposit-bg: rgba(180, 83, 9, 0.1);
+  --st-sold: #5B6472;
+  --st-sold-bg: rgba(91, 100, 114, 0.1);
 }
 
 /* Tên cũ để các file CSS khác vẫn chạy */
@@ -99,7 +72,7 @@
   --ink-soft: var(--text-soft);
   --line: var(--border);
   --line-strong: var(--border-strong);
-  --spruce: var(--ink-btn);
+  --spruce: var(--accent);
   --spruce-deep: var(--accent-hover);
   --spruce-soft: var(--accent-soft);
   --cinnabar: var(--danger);
@@ -109,9 +82,10 @@
   --bad-soft: var(--danger-soft);
   --shadow-soft: none;
 
-  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Noto Sans Mono', ui-monospace, Consolas, monospace;
-  --radius-sm: 4px;
-  --radius: 6px;
+  --font-body: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --radius-sm: 2px;
+  --radius: 2px;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --sidebar-width: 228px;
 }

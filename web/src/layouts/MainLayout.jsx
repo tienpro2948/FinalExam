@@ -1,4 +1,5 @@
 import { Outlet, useLocation } from 'react-router-dom';
+import Sidebar from '../components/layout/Sidebar';
 import Topbar from '../components/layout/Topbar';
 
 export default function MainLayout() {
@@ -6,13 +7,15 @@ export default function MainLayout() {
 
   return (
     <div className="shell">
-      <Topbar />
-      <main className="page-content">
-        {/* Đổi key theo đường dẫn để trang mới hiện lên nhẹ */}
-        <div key={location.pathname} className="page-enter">
-          <Outlet />
-        </div>
-      </main>
+      <Sidebar />
+      <div className="app-main">
+        <Topbar />
+        <main className="page-content">
+          <div key={location.pathname} className="page-enter">
+            <Outlet />
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

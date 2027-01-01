@@ -1,102 +1,121 @@
-/* Mặt bằng 3D: không chuyển động, đổi màu theo chế độ sáng/tối */
-:root {
-  --pl-glass: #3f5349;
-  --pl-lit: #f0d68a;
-  --pl-canopy: #8db585;
-  --pl-canopy-hi: #b2d3a8;
-  --pl-trunk: #7a6248;
-}
-[data-theme='dark'] {
-  --pl-glass: #22322b;
-  --pl-lit: #e6bf66;
-  --pl-canopy: #5f8f5e;
-  --pl-canopy-hi: #7bab78;
-}
-
-.site-plan {
-  display: block;
+/* Mặt bằng hạt: canvas lấp đầy khung, điều khiển nổi ở đáy */
+.particle-stage {
+  position: relative;
   width: 100%;
-  height: auto;
-  overflow: visible;
-  cursor: grab;
+  height: 100%;
+  min-height: 400px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 46%, var(--ice-soft), transparent 62%), var(--bg-2);
+}
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
   touch-action: pan-y;
-  user-select: none;
 }
-.site-plan:active { cursor: grabbing; }
-.site-plan * { animation: none !important; }
-
-.site-plan > polygon.pl-side { fill: var(--ground-line); }
-.site-plan > polygon.pl-plate { fill: var(--ground); stroke: var(--ground-line); stroke-width: 1; }
-.site-plan .pl-pad { fill: var(--accent-soft); }
-.site-plan .pl-road { stroke: var(--road); stroke-width: 9; stroke-linecap: round; }
-.site-plan .pl-road-line { stroke: var(--sheet); stroke-width: 1; stroke-dasharray: 4 6; opacity: 0.8; }
-.site-plan .pl-shadow { fill: var(--plan-shadow); }
-.site-plan .pl-wall { stroke: rgba(12, 20, 16, 0.28); stroke-width: 0.6; stroke-linejoin: round; }
-.site-plan .pl-roof { stroke: rgba(12, 20, 16, 0.22); stroke-width: 0.6; stroke-linejoin: round; }
-.site-plan .pl-band { fill: rgba(255, 255, 255, 0.35); }
-.site-plan .pl-win { fill: var(--pl-glass); stroke: rgba(8, 14, 12, 0.35); stroke-width: 0.4; }
-.site-plan .pl-win-lit { fill: var(--pl-lit); }
-.site-plan .pl-shine { fill: rgba(255, 255, 255, 0.18); }
-.site-plan .pl-shopglass { fill: var(--pl-glass); stroke: rgba(8, 14, 12, 0.4); stroke-width: 0.5; }
-.site-plan .pl-awning { stroke: rgba(12, 20, 16, 0.28); stroke-width: 0.4; }
-.site-plan .pl-tile { stroke: rgba(12, 20, 16, 0.3); stroke-width: 0.6; fill: none; }
-.site-plan .pl-pergola { fill: rgba(12, 20, 16, 0.12); stroke: rgba(12, 20, 16, 0.35); stroke-width: 0.6; }
-.site-plan .pl-post { stroke: rgba(12, 20, 16, 0.5); stroke-width: 1.2; }
-.site-plan .pl-mast { stroke: #b8912f; stroke-width: 2.4; stroke-linecap: round; }
-.site-plan .pl-rope { stroke: #5b5140; stroke-width: 0.8; stroke-dasharray: 2 2; }
-.site-plan .pl-hook { fill: #5b5140; }
-.site-plan .pl-trunk { stroke: var(--pl-trunk); stroke-width: 2; stroke-linecap: round; }
-.site-plan .pl-canopy { fill: var(--pl-canopy); stroke: rgba(10, 30, 20, 0.2); stroke-width: 0.5; }
-.site-plan .pl-canopy-hi { fill: var(--pl-canopy-hi); }
-.site-plan .pl-pole { stroke: var(--text-soft); stroke-width: 1.4; }
-.site-plan .pl-lamp { fill: #ffd98a; }
-.site-plan .pl-lamp-glow { fill: #ffd98a; opacity: 0.2; }
-.site-plan .pl-lot { transition: transform 0.3s var(--ease-out); }
-.site-plan .pl-lot:hover { transform: translateY(-4px); }
-.site-plan .pl-tag-box { fill: var(--tag-bg); stroke: var(--border-strong); stroke-width: 1; }
-.site-plan .pl-label {
-  font-family: var(--font-body);
-  font-size: 10.5px;
-  font-weight: 700;
-  fill: var(--tag-text);
-  text-anchor: middle;
-  dominant-baseline: middle;
+.particle-title {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
 }
+.particle-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+  text-transform: uppercase;
+}
+.particle-title strong { font-size: 15px; font-weight: 600; }
 
-/* Trang đăng nhập: nền sáng, không có khối đen */
+.particle-controls {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+}
+.pc-seg { display: flex; gap: 2px; padding: 2px; border: 1px solid var(--border); }
+.pc-btn,
+.pc-toggle {
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.pc-toggle { border-color: var(--border); }
+.pc-btn:hover,
+.pc-toggle:hover { color: var(--text); }
+.pc-btn.is-on,
+.pc-toggle.is-on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.pc-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+.pc-range input { width: 96px; accent-color: var(--accent); }
+
+/* Đăng nhập: hai cột trên máy tính, một cột trên điện thoại */
 .auth-page {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
-  gap: 16px;
-  padding: 16px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   background: var(--bg);
 }
 .auth-plan {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-  padding: 40px;
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  background-color: var(--sheet);
-  background-image:
-    linear-gradient(var(--sheet-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--sheet-line) 1px, transparent 1px);
-  background-size: 28px 28px;
-  color: var(--text);
-  overflow: hidden;
+  min-width: 0;
+  min-height: 100vh;
+  border-right: 1px solid var(--border);
+  background: var(--bg-2);
 }
-.auth-tagline { color: var(--text); font-size: 18px; font-weight: 600; max-width: 30ch; }
-.auth-hint { color: var(--text-soft); font-size: 13.5px; }
+.auth-plan .particle-stage { flex: 1 1 auto; min-height: 440px; }
+.auth-tagline { padding: 20px 28px 0; max-width: 36ch; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+.auth-hint { padding: 6px 28px 24px; font-family: var(--font-mono); font-size: 12px; color: var(--text-soft); }
 .auth-form-wrap {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 40px;
-  border: 1px solid var(--border);
-  border-radius: 24px;
+  min-width: 0;
+  padding: 48px;
   background: var(--panel);
+}
+
+@media (max-width: 860px) {
+  .auth-page { grid-template-columns: minmax(0, 1fr); }
+  .auth-plan { min-height: 0; border-right: 0; border-bottom: 1px solid var(--border); }
+  .auth-plan .particle-stage { min-height: 340px; }
+  .auth-tagline { padding: 16px 20px 0; font-size: 16px; }
+  .auth-hint { padding: 4px 20px 18px; }
+  .auth-form-wrap { padding: 28px 20px; }
+}
+@media (max-width: 560px) {
+  .particle-title { top: 12px; left: 14px; }
+  .particle-title strong { font-size: 13px; }
+  .particle-controls { left: 8px; right: 8px; bottom: 8px; }
+  .pc-range { margin-left: 0; width: 100%; }
+  .pc-range input { flex: 1; width: auto; }
 }
