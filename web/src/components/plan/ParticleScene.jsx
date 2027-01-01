@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Màu hạt: nền tối dùng xanh băng và vàng, nền sáng dùng màu đậm để đọc được
-const PAL_DARK = { cyan: [96, 165, 250], blue: [59, 130, 246], white: [243, 244, 246], gold: [212, 175, 55], star: [200, 215, 235] };
+const PAL_DARK = { cyan: [96, 165, 250], blue: [70, 140, 255], white: [250, 251, 253], gold: [212, 175, 55], star: [200, 215, 235] };
 const PAL_LIGHT = { cyan: [37, 99, 235], blue: [29, 78, 216], white: [17, 24, 39], gold: [160, 120, 20], star: [37, 99, 235] };
 
 const MODELS = [
@@ -276,7 +276,7 @@ export default function ParticleScene({ title = 'Mặt bằng' }) {
       rotate: true,
       wire: true,
       light: 1.05,
-      angleY: -0.62,
+      zoom: 1, drag: null, angleY: -0.62,
       angleX: 0.28,
       targetX: 0.28,
       mouse: { x: -9999, y: -9999, nx: 0, ny: 0, active: false },
@@ -306,6 +306,7 @@ export default function ParticleScene({ title = 'Mặt bằng' }) {
     };
 
     const onMove = (e) => {
+      if (sim.drag) { sim.angleY += (e.clientX - sim.drag.x) * 0.01; sim.drag.x = e.clientX; }
       const r = canvas.getBoundingClientRect();
       sim.mouse.x = e.clientX - r.left;
       sim.mouse.y = e.clientY - r.top;
@@ -320,6 +321,10 @@ export default function ParticleScene({ title = 'Mặt bằng' }) {
     };
     canvas.addEventListener('pointermove', onMove);
     canvas.addEventListener('pointerleave', onLeave);
+    canvas.addEventListener('pointerdown', (e) => { sim.drag = { x: e.clientX }; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointerup', () => { sim.drag = null; });
+    canvas.addEventListener('pointercancel', () => { sim.drag = null; });
+    canvas.addEventListener('wheel', (e) => { e.preventDefault(); sim.zoom = Math.min(1.8, Math.max(0.6, sim.zoom * (e.deltaY < 0 ? 1.08 : 0.92))); }, { passive: false });
 
     const draw = () => {
       const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
@@ -349,19 +354,19 @@ export default function ParticleScene({ title = 'Mặt bằng' }) {
 
       const cosY = Math.cos(sim.angleY), sinY = Math.sin(sim.angleY);
       const cosX = Math.cos(sim.angleX), sinX = Math.sin(sim.angleX);
-      const scale = Math.min(width, height) / 385;
+      const scale = (Math.min(width, height) / 385) * sim.zoom;
       const cx = width * 0.5;
       const cy = height * 0.54;
       const fov = 560;
 
       if (sim.wire) {
-        ctx.lineWidth = 0.9;
+        ctx.lineWidth = 1.35;
         for (const e of built[sim.model].edges) {
           const p1 = project(e.x1, e.y1, e.z1, cosY, sinY, cosX, sinX, scale, cx, cy, fov);
           const p2 = project(e.x2, e.y2, e.z2, cosY, sinY, cosX, sinX, scale, cx, cy, fov);
           if (p1.depth <= 0.05 || p2.depth <= 0.05) continue;
           const c = P[e.color] || P.cyan;
-          ctx.strokeStyle = `rgba(${c.join(',')}, ${Math.min(0.85, e.alpha * Math.min(1.25, sim.light))})`;
+          ctx.strokeStyle = `rgba(${c.join(',')}, ${Math.min(1, e.alpha * 1.7 * Math.min(1.3, sim.light))})`;
           ctx.beginPath();
           ctx.moveTo(p1.x, p1.y);
           ctx.lineTo(p2.x, p2.y);

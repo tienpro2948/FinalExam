@@ -1,11 +1,51 @@
-/* Mặt bằng hạt: canvas lấp đầy khung, điều khiển nổi ở đáy */
+/* Mặt bằng hạt: nền vũ trụ + lưới sâu riêng biệt, wireframe dày hơn */
+:root {
+  --pl-glass: #3f5349;
+  --pl-lit: #f0d68a;
+  --pl-canopy: #8db585;
+  --pl-canopy-hi: #b2d3a8;
+  --pl-trunk: #7a6248;
+}
+[data-theme='dark'] {
+  --pl-glass: #22322b;
+  --pl-lit: #e6bf66;
+  --pl-canopy: #5f8f5e;
+  --pl-canopy-hi: #7bab78;
+}
+
 .particle-stage {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 400px;
+  min-height: 420px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 46%, var(--ice-soft), transparent 62%), var(--bg-2);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(96, 165, 250, 0.16), transparent 55%),
+    radial-gradient(circle at 50% 120%, rgba(212, 175, 55, 0.08), transparent 55%),
+    linear-gradient(180deg, #04060C 0%, #0A1022 100%);
+}
+[data-theme='light'] .particle-stage {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(37, 99, 235, 0.08), transparent 55%),
+    linear-gradient(180deg, #F7F9FC 0%, #EEF2F8 100%);
+}
+/* Lưới sâu nằm dưới mô hình */
+.particle-stage::before {
+  content: '';
+  position: absolute;
+  inset: -30% -20% 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(96, 165, 250, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 165, 250, 0.12) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(600px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 8%, transparent 72%);
+  mask-image: linear-gradient(to top, #000 8%, transparent 72%);
+  opacity: 0.75;
 }
 .particle-canvas {
   position: absolute;
@@ -13,25 +53,12 @@
   width: 100%;
   height: 100%;
   display: block;
-  cursor: crosshair;
+  cursor: grab;
   touch-action: pan-y;
 }
-.particle-title {
-  position: absolute;
-  top: 18px;
-  left: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  pointer-events: none;
-}
-.particle-title span {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--text-soft);
-  text-transform: uppercase;
-}
+.particle-canvas:active { cursor: grabbing; }
+.particle-title { position: absolute; top: 18px; left: 20px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.particle-title span { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--text-soft); text-transform: uppercase; }
 .particle-title strong { font-size: 15px; font-weight: 600; }
 
 .particle-controls {
@@ -44,14 +71,18 @@
   align-items: center;
   gap: 8px;
   padding: 8px;
-  background: var(--panel);
+  border-radius: var(--radius-sm);
+  background: var(--bg-2);
   border: 1px solid var(--border-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
 }
-.pc-seg { display: flex; gap: 2px; padding: 2px; border: 1px solid var(--border); }
+.pc-seg { display: flex; gap: 2px; padding: 2px; border-radius: 8px; border: 1px solid var(--border); }
 .pc-btn,
 .pc-toggle {
   min-height: 30px;
   padding: 4px 10px;
+  border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-soft);
@@ -64,49 +95,60 @@
 .pc-btn:hover,
 .pc-toggle:hover { color: var(--text); }
 .pc-btn.is-on,
-.pc-toggle.is-on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-.pc-range {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-  font-size: 12px;
-  color: var(--text-soft);
-  white-space: nowrap;
-}
+.pc-toggle.is-on { color: var(--accent-text); border-color: var(--accent); background: var(--accent-soft); }
+.pc-range { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 12px; color: var(--text-soft); white-space: nowrap; }
 .pc-range input { width: 96px; accent-color: var(--accent); }
 
-/* Đăng nhập: hai cột trên máy tính, một cột trên điện thoại */
+/* Đăng nhập: cột 3D và form cân đối, form có chiều rộng cố định */
 .auth-page {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  background: var(--bg);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 20px;
+  padding: 20px;
 }
 .auth-plan {
   position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 100vh;
-  border-right: 1px solid var(--border);
-  background: var(--bg-2);
+  min-height: calc(100vh - 40px);
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.015);
+  overflow: hidden;
 }
-.auth-plan .particle-stage { flex: 1 1 auto; min-height: 440px; }
-.auth-tagline { padding: 20px 28px 0; max-width: 36ch; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
-.auth-hint { padding: 6px 28px 24px; font-family: var(--font-mono); font-size: 12px; color: var(--text-soft); }
+.auth-plan .particle-stage { flex: 1 1 auto; min-height: 460px; border: 0; border-radius: 0; }
+.auth-tagline { padding: 22px 28px 0; max-width: 36ch; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+.auth-hint { padding: 6px 28px 24px; font-size: 12px; color: var(--text-soft); }
 .auth-form-wrap {
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  padding: 48px;
+  padding: 56px 48px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
   background: var(--panel);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+.auth-form-wrap > * { width: 100%; max-width: 400px; margin-left: auto; margin-right: auto; }
+.auth-form-wrap form { display: flex; flex-direction: column; gap: 16px; }
+.auth-form-wrap .link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 860px) {
-  .auth-page { grid-template-columns: minmax(0, 1fr); }
-  .auth-plan { min-height: 0; border-right: 0; border-bottom: 1px solid var(--border); }
+  .auth-page { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 12px; }
+  .auth-plan { min-height: 0; }
   .auth-plan .particle-stage { min-height: 340px; }
   .auth-tagline { padding: 16px 20px 0; font-size: 16px; }
   .auth-hint { padding: 4px 20px 18px; }

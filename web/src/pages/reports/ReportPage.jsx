@@ -59,7 +59,7 @@ function fillDays(rows, from, to) {
 
 const TOOLTIP = {
   contentStyle: {
-    background: 'var(--panel)',
+    background: 'var(--tooltip-bg)',
     border: '1px solid var(--border)',
     borderRadius: 8,
     color: 'var(--text)',
@@ -244,7 +244,7 @@ export default function ReportPage() {
             <ChartPanel
               wide
               title="Lịch xem mỗi ngày"
-              note="Đường xanh dương là tất cả lịch đặt. Đường xanh lá là số buổi đã xem thật. Khoảng cách giữa hai đường là lịch không thành."
+              note="Đường vàng là tất cả lịch đặt. Đường xanh lá là số buổi đã xem thật. Khoảng cách giữa hai đường là lịch không thành."
             >
               <div className="chart-box">
                 <ResponsiveContainer width="100%" height="100%">

@@ -1,66 +1,77 @@
+/* Galaxy: obsidian sâu, lớp mesh loang màu, vàng champagne làm điểm nhấn */
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #090C10;
-  --bg-2: #0B0F15;
-  --panel: #0E131B;
-  --field: #0B0F15;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --text: #F3F4F6;
-  --text-soft: #8B949E;
+  --bg: #070A12;
+  --bg-2: rgba(11, 16, 30, 0.62);
+  --panel: rgba(255, 255, 255, 0.035);
+  --field: rgba(255, 255, 255, 0.05);
+  --tooltip-bg: #0C1220;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #EEF2F8;
+  --text-soft: #8C97AB;
 
   --accent: #D4AF37;
   --accent-hover: #E6C35A;
-  --accent-soft: rgba(212, 175, 55, 0.08);
-  --accent-text: #D4AF37;
-  --on-accent: #0B0F15;
+  --accent-soft: rgba(212, 175, 55, 0.12);
+  --accent-text: #E7C85C;
+  --on-accent: #0A0D14;
+  --ocean: #0E7490;
+  --teal: #2DD4BF;
   --ice: #60A5FA;
-  --ice-soft: rgba(96, 165, 250, 0.1);
+  --ice-soft: rgba(96, 165, 250, 0.12);
 
-  --danger: #E5604F;
-  --danger-soft: rgba(229, 96, 79, 0.1);
+  --danger: #F07167;
+  --danger-soft: rgba(240, 113, 103, 0.12);
 
-  --st-available: #10B981;
-  --st-available-bg: rgba(16, 185, 129, 0.12);
+  --st-available: #34D399;
+  --st-available-bg: rgba(52, 211, 153, 0.12);
   --st-reserved: #D4AF37;
   --st-reserved-bg: rgba(212, 175, 55, 0.12);
-  --st-deposit: #F08A5D;
-  --st-deposit-bg: rgba(240, 138, 93, 0.12);
-  --st-sold: #8B949E;
-  --st-sold-bg: rgba(139, 148, 158, 0.12);
+  --st-deposit: #F2A172;
+  --st-deposit-bg: rgba(242, 161, 114, 0.12);
+  --st-sold: #8C97AB;
+  --st-sold-bg: rgba(140, 151, 171, 0.14);
+
+  --glass-blur: blur(14px) saturate(125%);
 }
 
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #F4F5F7;
-  --bg-2: #FFFFFF;
-  --panel: #FFFFFF;
+  --bg: #F3F5F9;
+  --bg-2: rgba(255, 255, 255, 0.72);
+  --panel: rgba(255, 255, 255, 0.78);
   --field: #FFFFFF;
-  --border: rgba(15, 20, 30, 0.1);
-  --border-strong: rgba(15, 20, 30, 0.18);
-  --text: #111318;
-  --text-soft: #5B6472;
+  --tooltip-bg: #FFFFFF;
+  --border: rgba(15, 22, 34, 0.1);
+  --border-strong: rgba(15, 22, 34, 0.18);
+  --text: #0F1622;
+  --text-soft: #5B6577;
 
-  --accent: #9A7A16;
-  --accent-hover: #7F6410;
-  --accent-soft: rgba(154, 122, 22, 0.1);
+  --accent: #A8861B;
+  --accent-hover: #8A6E12;
+  --accent-soft: rgba(168, 134, 27, 0.12);
   --accent-text: #7A6010;
   --on-accent: #FFFFFF;
+  --ocean: #0E7490;
+  --teal: #0F9F8A;
   --ice: #2563EB;
   --ice-soft: rgba(37, 99, 235, 0.08);
 
   --danger: #B91C1C;
   --danger-soft: rgba(185, 28, 28, 0.08);
 
-  --st-available: #047857;
-  --st-available-bg: rgba(4, 120, 87, 0.1);
-  --st-reserved: #9A7A16;
-  --st-reserved-bg: rgba(154, 122, 22, 0.12);
+  --st-available: #0F9F6E;
+  --st-available-bg: rgba(15, 159, 110, 0.1);
+  --st-reserved: #A8861B;
+  --st-reserved-bg: rgba(168, 134, 27, 0.12);
   --st-deposit: #B45309;
   --st-deposit-bg: rgba(180, 83, 9, 0.1);
-  --st-sold: #5B6472;
-  --st-sold-bg: rgba(91, 100, 114, 0.1);
+  --st-sold: #5B6577;
+  --st-sold-bg: rgba(91, 101, 119, 0.1);
+
+  --glass-blur: blur(14px) saturate(115%);
 }
 
 /* Tên cũ để các file CSS khác vẫn chạy */
@@ -84,8 +95,8 @@
 
   --font-body: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
-  --radius-sm: 2px;
-  --radius: 2px;
+  --radius-sm: 10px;
+  --radius: 14px;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --sidebar-width: 228px;
+  --sidebar-width: 232px;
 }

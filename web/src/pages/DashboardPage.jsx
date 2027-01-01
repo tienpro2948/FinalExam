@@ -52,7 +52,7 @@ export default function DashboardPage() {
   ];
 
   return (
-    <>
+    <div className="dash-stack">
       <h1 className="page-title">Xin chào, {user.name}</h1>
       <p className="page-lead">
         Hôm nay có {summary.viewingsToday} buổi xem và {openDeals} cơ hội đang mở.
@@ -72,70 +72,70 @@ export default function DashboardPage() {
         ))}
       </div>
 
-      <div className="dash-grid">
+      <section className="panel">
+        <div className="panel-head">
+          <h2>Mặt bằng dự án</h2>
+          <span className="muted">Kéo để xoay 360  Cuộn để phóng to</span>
+        </div>
+        <div className="plan-sheet">
+          <SitePlan lots={hasLots ? lots : undefined} />
+          <div className="panel" style={{ border: 0, borderRadius: 0, padding: '14px 18px 0' }}>
+            <StatusLegend />
+          </div>
+          <div className="sheet-frame">
+            <span>{hasLots ? `${lots.length} lô đã đặt vị trí` : 'Dữ liệu mặt bằng'}</span>
+            <span>Mặt bằng dự án</span>
+          </div>
+        </div>
+      </section>
+
+      <div className="dash-row">
         <section className="panel">
           <div className="panel-head">
-            <h2>Mặt bằng dự án</h2>
-            <span className="muted">Cột càng cao, giá càng cao</span>
+            <h2>Lịch xem hôm nay</h2>
+            <Link className="link-muted" to="/viewings">Mở lịch tuần</Link>
           </div>
-          <div className="plan-sheet">
-            <SitePlan lots={hasLots ? lots : undefined} />
-            <StatusLegend />
-            <div className="sheet-frame">
-              <span>{hasLots ? `${lots.length} lô đã đặt vị trí` : 'Dữ liệu mẫu'}</span>
-              <span>Mặt bằng dự án</span>
-            </div>
-          </div>
+          {summary.todayViewings.length === 0 ? (
+            <EmptyState>Hôm nay không có buổi xem nào.</EmptyState>
+          ) : (
+            <ul className="today-list">
+              {summary.todayViewings.map((v) => (
+                <li key={v.id}>
+                  <span className="num">{formatTime(v.scheduledAt)}</span>
+                  <div>
+                    <Link to={`/customers/${v.customer?.id}`} className="prop-title">
+                      {v.customer?.name || 'Khách'}
+                    </Link>
+                    <div className="muted">{v.property?.code}</div>
+                  </div>
+                  <span className={`chip chip-${v.status}`}>{VIEWING_LABELS[v.status]}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
 
-        <div className="dash-side">
-          <section className="panel">
-            <div className="panel-head">
-              <h2>Lịch xem hôm nay</h2>
-              <Link className="link-muted" to="/viewings">Mở lịch tuần</Link>
-            </div>
-            {summary.todayViewings.length === 0 ? (
-              <EmptyState>Hôm nay không có buổi xem nào.</EmptyState>
-            ) : (
-              <ul className="today-list">
-                {summary.todayViewings.map((v) => (
-                  <li key={v.id}>
-                    <span className="num">{formatTime(v.scheduledAt)}</span>
-                    <div>
-                      <Link to={`/customers/${v.customer?.id}`} className="prop-title">
-                        {v.customer?.name || 'Khách'}
-                      </Link>
-                      <div className="muted">{v.property?.code}</div>
-                    </div>
-                    <span className={`chip chip-${v.status}`}>{VIEWING_LABELS[v.status]}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-
-          <section className="panel">
-            <div className="panel-head">
-              <h2>Phễu giao dịch</h2>
-              <span className="muted">Cơ hội đang mở</span>
-            </div>
-            <ul className="funnel">
-              {OPEN_STAGES.map((stage) => {
-                const count = summary.opportunities[stage] || 0;
-                return (
-                  <li key={stage}>
-                    <span>{STAGE_LABELS[stage]}</span>
-                    <span className="funnel-track">
-                      <span className="funnel-fill" style={{ width: `${(count / maxStage) * 100}%` }} />
-                    </span>
-                    <span className="num funnel-count">{count}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        </div>
+        <section className="panel">
+          <div className="panel-head">
+            <h2>Phễu giao dịch</h2>
+            <span className="muted">Cơ hội đang mở</span>
+          </div>
+          <ul className="funnel">
+            {OPEN_STAGES.map((stage) => {
+              const count = summary.opportunities[stage] || 0;
+              return (
+                <li key={stage}>
+                  <span>{STAGE_LABELS[stage]}</span>
+                  <span className="funnel-track">
+                    <span className="funnel-fill" style={{ width: `${(count / maxStage) * 100}%` }} />
+                  </span>
+                  <span className="funnel-count">{count}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       </div>
-    </>
+    </div>
   );
 }
