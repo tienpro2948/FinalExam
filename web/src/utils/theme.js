@@ -1,13 +1,11 @@
 const KEY = 'ps_theme';
 
-// Ưu tiên lựa chọn đã lưu, nếu chưa có thì theo cài đặt sáng hoặc tối của máy
+// Mặc định là giao diện tối. Nếu người dùng đã chọn sáng thì giữ lựa chọn đó.
 export function getTheme() {
   const saved = localStorage.getItem(KEY);
-  if (saved === 'light' || saved === 'dark') return saved;
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return saved === 'light' ? 'light' : 'dark';
 }
 
-// Đổi màu giao diện và báo cho biểu đồ đọc lại bảng màu
 export function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   window.dispatchEvent(new Event('themechange'));
