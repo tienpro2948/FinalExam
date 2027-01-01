@@ -10,6 +10,10 @@ import OpportunityForm from '../../components/pipeline/OpportunityForm';
 import LostReasonModal from '../../components/pipeline/LostReasonModal';
 import { FINAL_STAGES, LOST_REASON_LABELS, ROLES, STAGE_LABELS, STAGES } from '../../utils/constants';
 import { formatPrice } from '../../utils/format';
+import '../../styles/pipeline.css';
+
+// Cột thu gọn mặc định để không kéo dài trang (cột Mất thường có nhiều thẻ nhất)
+const COLLAPSED_BY_DEFAULT = ['lost'];
 
 export default function PipelinePage() {
   const { user } = useAuth();
@@ -27,6 +31,7 @@ export default function PipelinePage() {
   const [lostTarget, setLostTarget] = useState(null);
   const [saving, setSaving] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
+  const [expanded, setExpanded] = useState({});
 
   useEffect(() => {
     let active = true;
@@ -73,6 +78,9 @@ export default function PipelinePage() {
     };
   }, [agentFilter, reloadKey]);
 
+  const isOpen = (stage) => (stage in expanded ? expanded[stage] : !COLLAPSED_BY_DEFAULT.includes(stage));
+  const toggleStage = (stage) => setExpanded((e) => ({ ...e, [stage]: !isOpen(stage) }));
+
   const moveTo = async (opp, stage, lostReason = '') => {
     setSaving(true);
     setError('');
@@ -95,7 +103,7 @@ export default function PipelinePage() {
 
   return (
     <>
-      <div className="page-head">
+      <div className="page-head pipeline-head">
         <div>
           <h1 className="page-title">Pipeline giao dịch</h1>
           <p className="page-lead">
@@ -133,6 +141,7 @@ export default function PipelinePage() {
             const list = items.filter((o) => o.stage === stage);
             const sum = list.reduce((s, o) => s + (o.expectedPrice || 0), 0);
             const isFinal = FINAL_STAGES.includes(stage);
+            const open = isOpen(stage);
 
             return (
               <section key={stage} className={`board-col stage-${stage}`} aria-label={STAGE_LABELS[stage]}>
@@ -142,36 +151,55 @@ export default function PipelinePage() {
                   {sum > 0 && <span className="muted num">Tổng dự kiến {formatPrice(sum)}</span>}
                 </header>
 
-                {list.map((opp) => (
-                  <article key={opp.id} className="opp-card">
-                    <Link to={`/customers/${opp.customer?.id}`} className="prop-title">
-                      {opp.customer?.name || 'Khách'}
-                    </Link>
-                    <div className="muted">
-                      {opp.property?.code} {opp.property?.title}
-                    </div>
-                    {opp.expectedPrice > 0 && <div className="num price-line">{formatPrice(opp.expectedPrice)}</div>}
-                    {isManager && opp.agent && <div className="muted">{opp.agent.name}</div>}
-                    {opp.stage === 'lost' && (
-                      <div className="lost-note">{LOST_REASON_LABELS[opp.lostReason] || 'Không rõ lý do'}</div>
-                    )}
+                <div className="board-body">
+                  {list.length === 0 && <p className="board-empty">Chưa có cơ hội</p>}
+                  {list.length > 0 && !open && <p className="board-empty">Đã thu gọn</p>}
 
-                    {!isFinal && (
-                      <select
-                        className="form-input small"
-                        aria-label="Chuyển giai đoạn"
-                        value=""
-                        disabled={saving}
-                        onChange={(e) => e.target.value && onStageSelect(opp, e.target.value)}
-                      >
-                        <option value="">Chuyển đến</option>
-                        {STAGES.filter((s) => s !== stage).map((s) => (
-                          <option key={s} value={s}>{STAGE_LABELS[s]}</option>
-                        ))}
-                      </select>
-                    )}
-                  </article>
-                ))}
+                  {open && list.map((opp) => (
+                    <article key={opp.id} className="opp-card">
+                      <Link to={`/customers/${opp.customer?.id}`} className="prop-title">
+                        {opp.customer?.name || 'Khách'}
+                      </Link>
+                      <div className="opp-meta">
+                        {[opp.property?.code, opp.property?.title].filter(Boolean).join('  ') || 'Chưa chọn căn'}
+                      </div>
+                      {opp.expectedPrice > 0 && (
+                        <div className="price-line num">{formatPrice(opp.expectedPrice)}</div>
+                      )}
+                      {isManager && opp.agent && <div className="opp-meta">{opp.agent.name}</div>}
+                      {opp.stage === 'lost' && (
+                        <div className="lost-note">{LOST_REASON_LABELS[opp.lostReason] || 'Không rõ lý do'}</div>
+                      )}
+
+                      {!isFinal && (
+                        <select
+                          className="form-input opp-move"
+                          aria-label="Chuyển giai đoạn"
+                          value=""
+                          disabled={saving}
+                          onChange={(e) => e.target.value && onStageSelect(opp, e.target.value)}
+                        >
+                          <option value="">Chuyển đến</option>
+                          {STAGES.filter((s) => s !== stage).map((s) => (
+                            <option key={s} value={s}>{STAGE_LABELS[s]}</option>
+                          ))}
+                        </select>
+                      )}
+                    </article>
+                  ))}
+                </div>
+
+                {list.length > 0 && (
+                  <footer className="board-foot">
+                    <button
+                      type="button"
+                      className="btn btn-ghost small-btn"
+                      onClick={() => toggleStage(stage)}
+                    >
+                      {open ? 'Thu gọn' : `Xem ${list.length} cơ hội`}
+                    </button>
+                  </footer>
+                )}
               </section>
             );
           })}
